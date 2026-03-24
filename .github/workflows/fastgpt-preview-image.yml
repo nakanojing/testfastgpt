@@ -71,6 +71,7 @@ jobs:
           -f ${{ steps.config.outputs.DOCKERFILE }} \
           --label "org.opencontainers.image.source=https://github.com/${{ github.repository_owner }}/FastGPT" \
           --label "org.opencontainers.image.description=${{ steps.config.outputs.DESCRIPTION }}" \
+          --push \
           --cache-from=type=local,src=/tmp/.buildx-cache \
           -t ${{ steps.config.outputs.DOCKER_REPO_TAGGED }} \
           .
